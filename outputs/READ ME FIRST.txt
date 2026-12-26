@@ -1,0 +1,99 @@
+PROJECT OUTPUTS - WHAT EACH FILE IS
+===================================
+
+All files come from the finished Kaggle run. The numbers are real results.
+Please copy them exactly and do not round them upward.
+
+
+WORDS USED IN THE FILES
+-----------------------
+baseline   plain 3D U-Net (the comparison model)
+full       3D U-Net + one transformer block + attention gates (earlier version)
+swin       3D U-Net + Swin Transformer blocks + attention gates (FINAL MODEL)
+
+test       90 new patients from BraTS 2024, never used in training
+ext        95 patients from BraTS-Africa, hospitals the model never saw
+
+WT  whole tumor         TC  tumor core
+ET  enhancing tumor     RC  resection cavity (space left after surgery)
+    RC is not scored for BraTS-Africa.
+
+Dice   overlap with the expert's marking. 1 = perfect, 0 = no overlap.
+HD95   distance error at the tumor edge. Lower is better.
+ECE    gap between the model's confidence and the truth. Lower is better.
+AUROC  how well the uncertainty map points to mistakes. 1 = perfect, 0.5 = guessing.
+
+
+MAIN RESULT (average Dice)
+--------------------------
+                          plain U-Net   Swin model   p-value
+New patients       WT        0.878        0.878      not significant
+                   TC        0.702        0.738      not significant
+                   ET        0.723        0.741      not significant
+                   RC        0.693        0.659      not significant
+Unseen hospitals   WT        0.850        0.779      0.013
+                   TC        0.737        0.693      0.048
+                   ET        0.795        0.749      0.004
+
+What this means:
+- On new patients, the Swin model and the plain U-Net are about equal.
+- In unseen hospitals, the Swin model scored lower in all three regions.
+- So do NOT write "Swin improved the accuracy". The results do not show that.
+
+What you can say:
+- The final model is small: 7.10 million parameters, about 68 ms for one
+  128 x 128 x 128 block on a Kaggle T4 GPU.
+- The uncertainty map finds mistakes well (whole tumor AUROC 0.978 on new
+  patients, 0.900 in unseen hospitals).
+- Temperature scaling halved the confidence error for the whole tumor on new
+  patients (ECE 0.013 to 0.006). In unseen hospitals it helped only a little
+  (0.071 to 0.067), so confidence there is still not reliable.
+
+Limits to mention:
+- Each model was trained once, so small differences can be chance.
+- Swin blocks and attention gates were added together, so we cannot say
+  what each one did alone.
+
+Name to use: "3D U-Net with Swin Transformer blocks and attention gates".
+Do not call it "Swin UNETR". That is a different published model.
+
+
+GRAPHS FOLDER
+-------------
+examples_swin.png          4 patients: scan, expert marking, model prediction,
+                           uncertainty. Best picture for slides.
+training_swin.png          Loss going down and validation Dice going up over
+                           150 epochs.
+reliability_test_swin.png  Confidence check on new patients. Closer to the
+                           dashed line is better.
+reliability_ext_swin.png   The same check for unseen hospitals.
+
+
+TABLES FOLDER (the .csv files open in Excel)
+--------------------------------------------
+ablation_table.csv      MAIN TABLE. All 3 models, both patient groups, all scores.
+model_size.csv          Size and speed. It has 5 rows, but the "transformer" and
+                        "attention" rows were only measured for size and speed.
+                        They have no accuracy results here.
+summary_baseline.csv    Average scores, plain U-Net.
+summary_full.csv        Average scores, earlier transformer version.
+summary_swin.csv        Average scores, final Swin model.
+cases_baseline.csv      Scores for every patient, plain U-Net.
+cases_full.csv          Scores for every patient, earlier transformer version.
+cases_swin.csv          Scores for every patient, final Swin model.
+history_swin.csv        Numbers behind the training graph.
+temperatures_swin.json  Confidence-correction values, in the order WT, TC, ET, RC.
+splits.json             Which scans were used for training, validation,
+                        calibration and testing.
+
+Useful columns in ablation_table.csv:
+dice_mean          average Dice
+hd95_median        middle HD95 value
+ece_tumor_mc_ts    final confidence error near the tumor
+auroc_entropy_mc   how well uncertainty finds mistakes
+
+
+BEFORE SHARING PUBLICLY
+-----------------------
+The example picture shows real BraTS scans, and some tables list BraTS case
+numbers. Check the BraTS data terms before putting them online.
