@@ -37,11 +37,14 @@ Average Dice score (1 = perfect overlap with the expert):
 | `make_3d_data_kaggle.ipynb` | Makes the 3D shapes shown on the website |
 | `website/` | The website. The model runs inside the browser |
 | `outputs/` | Final graphs and tables. Start with `outputs/READ ME FIRST.txt` |
+| `outputs/predictions/` | The model's 3D tumor masks and uncertainty maps for four patients |
 | `test_scans/` | Two patients for trying the website's upload |
 
 The notebooks are saved without their run results. Those are in `outputs/`.
 
-**Not included:** the full BraTS datasets, the original PyTorch checkpoint (`ckpt_swin.pt`, 114 MB, above GitHub's 100 MB file limit) and the saved 3D prediction masks. The website's copy of the trained model is included (`website/data/model_swin.js`).
+**Trained model:** the original PyTorch checkpoint, `ckpt_swin.pt` (114 MB), is on the [Releases page](https://github.com/sairam619732/brain-tumor-segmentation/releases/tag/v1.0), because GitHub does not allow normal files above 100 MB. The website's smaller copy is in `website/data/model_swin.js`.
+
+**Not included:** the full BraTS datasets. Get them from their official source.
 
 ## Try the website
 

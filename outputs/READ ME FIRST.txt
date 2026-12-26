@@ -93,6 +93,19 @@ ece_tumor_mc_ts    final confidence error near the tumor
 auroc_entropy_mc   how well uncertainty finds mistakes
 
 
+PREDICTIONS FOLDER (3D files, open with ITK-SNAP or 3D Slicer)
+--------------------------------------------------------------
+Two files for each of the 4 patients in the example picture:
+..._mask.nii.gz         The tumor areas the model marked.
+                        1 = necrotic core, 2 = edema, 3 = enhancing tumor,
+                        4 = resection cavity.
+..._uncertainty.nii.gz  How unsure the model is at each point.
+                        0 = certain, 1 = coin flip.
+Sizes counted from a mask differ slightly from cases_swin.csv (under 1% for
+tumor regions). The table scores each region alone, but a mask can hold only
+one label per point.
+
+
 BEFORE SHARING PUBLICLY
 -----------------------
 The example picture shows real BraTS scans, and some tables list BraTS case
