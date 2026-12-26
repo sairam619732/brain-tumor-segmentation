@@ -49,11 +49,10 @@ The notebooks are saved without their run results. Those are in `outputs/`.
 ## Try the website
 
 1. On the repository page, choose **Code > Download ZIP** and extract it.
-2. In the `website` folder, run `python -m http.server 8000`.
-3. Open `http://localhost:8000` in Chrome.
-4. Add one patient's FLAIR, T1, T1c and T2 files from `test_scans/`. The `seg` file is optional and is used to compare with the expert.
+2. Open the `website` folder and open `index.html` in an up-to-date Chrome or Edge. Nothing needs installing, but the page needs internet for its 3D library.
+3. Choose **Check a scan** and add all the files of one patient from `test_scans/`. The `seg` file is optional and is used to compare with the expert.
 
-A prediction takes about a minute. The scans stay on your computer. Files must be `.nii` or `.nii.gz`, aligned with each other, with the skull removed.
+A prediction takes one to two minutes on a PC with an NVIDIA graphics card, and longer on a basic laptop. The scans stay on your computer. Files must be `.nii` or `.nii.gz`, aligned with each other, with the skull removed.
 
 ## Run the training
 
