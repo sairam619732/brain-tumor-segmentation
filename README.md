@@ -48,7 +48,7 @@ The notebooks are saved without their run results. Those are in `outputs/`.
 
 ## Try the website
 
-1. On the repository page, choose **Code > Download ZIP** and extract it.
+1. Run `git clone https://github.com/sairam619732/brain-tumor-segmentation.git`, or choose **Code > Download ZIP** and extract it.
 2. Open the `website` folder and open `index.html` in an up-to-date Chrome or Edge. Nothing needs installing, but the page needs internet for its 3D library.
 3. Choose **Check a scan** and add all the files of one patient from `test_scans/`. The `seg` file is optional and is used to compare with the expert.
 
@@ -60,6 +60,6 @@ Training runs on Kaggle with a free GPU. Upload the main notebook to Kaggle and 
 
 ## Data
 
-The data comes from the BraTS 2024 adult glioma (post-treatment) and BraTS-Africa datasets. This repository holds real scans from them, so check the BraTS data terms before making it public.
+The data comes from the BraTS 2024 adult glioma (post-treatment) and BraTS-Africa datasets. It includes de-identified scans from both, shared under their licences. BraTS 2024 data is for **non-commercial use only**. See [DATA_CREDITS.md](DATA_CREDITS.md) for the credits and papers to cite.
 
 This is a student project. It is not for medical use.
