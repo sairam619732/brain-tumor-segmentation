@@ -2,6 +2,8 @@ PROJECT OUTPUTS - WHAT EACH FILE IS
 ===================================
 
 All files come from the finished Kaggle run. The numbers are real results.
+One table, precision_recall_f1_accuracy.csv, was calculated afterwards from the
+saved Kaggle scores (cases_*.csv). Nothing was trained again.
 Please copy them exactly and do not round them upward.
 
 
@@ -58,6 +60,51 @@ Name to use: "3D U-Net with Swin Transformer blocks and attention gates".
 Do not call it "Swin UNETR". That is a different published model.
 
 
+PRECISION, RECALL, F1 SCORE AND ACCURACY (final Swin model)
+-----------------------------------------------------------
+                          Precision   Recall   F1 score   Accuracy
+New patients       WT       0.882      0.884     0.878      99.87%
+                   TC       0.772      0.742     0.738      99.97%
+                   ET       0.779      0.744     0.741      99.98%
+                   RC       0.696      0.685     0.659      99.95%
+Unseen hospitals   WT       0.923      0.723     0.779      99.43%
+                   TC       0.905      0.613     0.693      99.69%
+                   ET       0.877      0.691     0.749      99.85%
+
+Precision   of the points the model marked, how many were right.
+Recall      of the real tumor points, how many the model found.
+F1 score    combines precision and recall. For this task it is the SAME
+            number as Dice, so do not present it as a separate result.
+Accuracy    all correct points, tumor and background, out of the whole scan.
+
+Be careful with accuracy. Most of a scan is background, so it is always
+near 100%. A model that marks NOTHING would still get 99.25% for the whole
+tumor on new patients. Never present 99% as the main result. Use Dice/F1.
+
+In unseen hospitals precision is high but recall is low: what the model marks
+is usually right, but it misses part of the tumor.
+
+In unseen hospitals the Swin model has higher precision than the plain U-Net
+(whole tumor 0.923 against 0.890) but lower recall (0.723 against 0.838) and
+lower F1. These precision and recall differences were not tested for
+significance. Do NOT write "Swin improved precision" without also giving the
+lower recall and F1.
+
+How they were worked out, for each patient:
+  TP = Dice x (true_voxels + pred_voxels) / 2     (from cases_swin.csv)
+  FP = pred_voxels - TP         FN = true_voxels - TP
+  Precision = TP / (TP + FP)    Recall = TP / (TP + FN)
+  F1 = 2 TP / (2 TP + FP + FN)  Accuracy = (all points - FP - FN) / all points
+Scan sizes used for accuracy: 182 x 218 x 182 for BraTS 2024 and
+240 x 240 x 155 for BraTS-Africa. These are the standard sizes, checked on
+the 4 saved predictions.
+The table shows the average over patients. So F1 is not exactly what you get
+by combining the average precision and average recall. This is normal.
+If a patient has no such region: 1 if the model also marked none, else 0.
+This is the same rule as for Dice.
+All 3 models are in tables/precision_recall_f1_accuracy.csv.
+
+
 GRAPHS FOLDER
 -------------
 examples_swin.png          4 patients: scan, expert marking, model prediction,
@@ -72,6 +119,9 @@ reliability_ext_swin.png   The same check for unseen hospitals.
 TABLES FOLDER (the .csv files open in Excel)
 --------------------------------------------
 ablation_table.csv      MAIN TABLE. All 3 models, both patient groups, all scores.
+precision_recall_f1_accuracy.csv
+                        Precision, recall, F1 and accuracy, all 3 models. The
+                        "if_present" columns use only patients with that region.
 model_size.csv          Size and speed. It has 5 rows, but the "transformer" and
                         "attention" rows were only measured for size and speed.
                         They have no accuracy results here.
