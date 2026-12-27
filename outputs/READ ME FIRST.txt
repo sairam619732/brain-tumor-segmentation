@@ -31,7 +31,7 @@ MAIN RESULT (average Dice)
                           plain U-Net   Swin model   p-value
 New patients       WT        0.878        0.878      not significant
                    TC        0.702        0.738      not significant
-                   ET        0.723        0.741      not significant
+                   ET        0.722        0.741      not significant
                    RC        0.693        0.659      not significant
 Unseen hospitals   WT        0.850        0.779      0.013
                    TC        0.737        0.693      0.048

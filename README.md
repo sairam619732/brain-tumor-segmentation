@@ -14,7 +14,7 @@ Average Dice score (1 = perfect overlap with the expert):
 |---|---|---|---|---|
 | New patients (90) | Whole tumor | 0.878 | 0.878 | not significant |
 | | Tumor core | 0.702 | 0.738 | not significant |
-| | Enhancing tumor | 0.723 | 0.741 | not significant |
+| | Enhancing tumor | 0.722 | 0.741 | not significant |
 | | Resection cavity | 0.693 | 0.659 | not significant |
 | Unseen hospitals (95) | Whole tumor | 0.850 | 0.779 | 0.013 |
 | | Tumor core | 0.737 | 0.693 | 0.048 |
